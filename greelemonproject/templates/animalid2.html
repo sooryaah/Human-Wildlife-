@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komban (Elephant) Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+e2XkGJ4w8nYh2b1s9m+2e7qDk3y2zv+3kGk6YfKA=" crossorigin=""/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #004d26;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: #fff;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      padding: 20px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 98vh;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-section img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .logo-section p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .back-btn {
+      background-color: #0a662e;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+      align-self: flex-start;
+      margin-top: 10px;
+    }
+
+    .back-btn:hover {
+      background-color: #064b22;
+    }
+
+    .map-section {
+      background-color: #eaf5ec;
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    iframe, #map {
+      width: 100%;
+      height: 220px;
+      border: none;
+      border-radius: 15px;
+    }
+
+    .map-label {
+      font-size: 16px;
+      color: #b30000;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .details-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 15px 10px 0;
+    }
+
+    .details-text {
+      flex: 2;
+    }
+
+    .details-text h3 {
+      font-size: 20px;
+      color: #0a662e;
+      margin-bottom: 5px;
+    }
+
+    .details-text p {
+      margin-top: 8px;
+      line-height: 1.5;
+      font-size: 14px;
+      text-align: justify;
+    }
+
+    .details-image {
+      flex: 1;
+      text-align: right;
+    }
+
+    .details-image img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 1000px) {
+      .login-container {
+        height: auto;
+        overflow-y: auto;
+      }
+
+      iframe {
+        width: 100%;
+        height: 200px;
+      }
+
+      .details-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .details-image {
+        text-align: center;
+      }
+
+      .details-image img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <img src="https://i.pinimg.com/1200x/96/4c/c7/964cc747066dc0434dd458071c309b22.jpg" alt="logo">
+      <p>Welcome, Admin</p>
+    </div>
+
+    <button class="back-btn" onclick="history.back()">← Back</button>
+
+    <div class="map-section">
+      <!-- KML-based map (Leaflet) -->
+      <div id="map" aria-label="Map showing location">Loading map…</div>
+      <div class="map-label">Nilambur – Forest and River View Point</div>
+    </div>
+
+    <div class="details-container">
+      <div class="details-text">
+        <h3>KOMBAN (NWUPD2 – Elephant)</h3>
+        
+        <p>
+          Komban, a large male elephant identified in 2020, is one of the most powerful tuskers monitored in the Nilambur forest division.
+          Known for his dominance and occasional aggressive encounters, Komban has been involved in several incidents where he entered
+          nearby plantations in search of food and water during dry seasons.
+          <br><br>
+          Due to his unpredictable behavior and strength, forest officials have categorized Komban as a **High Risk** elephant.
+          Continuous tracking teams have been deployed to monitor his movement patterns, especially near human settlements.
+          The Forest Department has also installed early warning systems in affected villages to alert residents whenever Komban is nearby.
+        </p>
+      </div>
+
+      <div class="details-image">
+        <img src="https://i.pinimg.com/736x/db/8e/9c/db8e9c1f6ee7c8f19acdd11d06d422a6.jpg" alt="Komban Elephant Image">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Leaflet + Omnivore -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j8g+oC1gqgYkGk5b3y9b4t1wQeF2X0+gK0f5o3s=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-omnivore@0.3.4/leaflet-omnivore.min.js"></script>
+  <script>
+    (function(){
+      try{
+        var map = L.map('map').setView([11.276368091995994, 76.28056341525498], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        var kmlUrl = "{% static 'kml/sample.kml' %}";
+        omnivore.kml(kmlUrl).on('ready', function(){ map.fitBounds(this.getBounds()); }).addTo(map);
+      }catch(e){ console.error('Leaflet error', e); }
+    })();
+  </script>
+
+</body>
+</html>

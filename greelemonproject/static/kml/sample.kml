@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Sample Placemark</name>
+    <Placemark>
+      <name>Kozhikode</name>
+      <Point>
+        <coordinates>75.77997427537934,11.258753088902253,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Sample Polygon</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              75.7,11.3,0 75.85,11.3,0 75.85,11.2,0 75.7,11.2,0 75.7,11.3,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>
